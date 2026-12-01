@@ -1,0 +1,10 @@
+#!/usr/bin/env xdg-open
+[Desktop Entry]
+Name=Install Decky
+# Replace YOUR_TOKEN_HERE with a GitHub token (a fine-grained token with no extra permissions,
+# public repositories read-only, is enough). Leave it empty to use the anonymous rate limit.
+Exec=env GITHUB_TOKEN=YOUR_TOKEN_HERE sh -c "rm -f /tmp/user_install_script.sh; if curl -S -s -L -o /tmp/user_install_script.sh --connect-timeout 60 https://raw.githubusercontent.com/zimmra/decky-loader/main/dist/user_install_script.sh; then bash /tmp/user_install_script.sh; else echo 'Something went wrong, please report this if it is a bug'; read; fi"
+Icon=steamdeck-gaming-return
+Terminal=true
+Type=Application
+StartupNotify=false
